@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Sign In') — SalonPro</title>
+
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/salonpro-logo.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('images/salonpro-logo.png') }}?v=2">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +18,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <!-- Tailwind CSS v4 Browser CDN (for utility layout/spacing/responsive classes) -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Base Custom Stylesheet -->
+    <link href="{{ asset('css/custom.css') }}?v=2" rel="stylesheet">
 
+    <!-- Tailwind CSS v4 Browser CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
         @theme {
             --font-display: "Cormorant Garamond", serif;
@@ -90,9 +96,9 @@
             background: radial-gradient(circle at 65% 35%, #8b6653 0%, #6e5041 52%, #4f372b 100%);
         }
     </style>
-    <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
+
 <body>
     @yield('content')
 
@@ -101,4 +107,5 @@
     <script src="{{ asset('js/custom.js') }}"></script>
     @stack('scripts')
 </body>
+
 </html>
