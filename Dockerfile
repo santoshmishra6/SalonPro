@@ -24,6 +24,8 @@ RUN install-php-extensions \
     opcache \
     gd
 
+RUN setcap -r /usr/local/bin/frankenphp
+
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
